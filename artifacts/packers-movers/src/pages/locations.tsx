@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { Link, useRoute } from "wouter";
-import { MapPin, ArrowRight } from "lucide-react";
+import { MapPin, ArrowRight, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } };
+const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55 } } };
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 
 const cities = [
@@ -25,33 +25,41 @@ const cities = [
 export function Locations() {
   return (
     <div className="w-full">
-      <section className="bg-primary py-28 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary to-[#1a2d5a]" />
+      {/* Hero */}
+      <section className="bg-primary py-14 sm:py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1224] to-[#1a2d5a]" />
         <div className="container relative z-10 text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp}><Badge className="bg-secondary/20 text-secondary border-secondary/30 mb-6">Locations</Badge></motion.div>
-            <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl font-extrabold text-white mb-6">We Move Across India</motion.h1>
-            <motion.p variants={fadeUp} className="text-white/70 text-lg max-w-2xl mx-auto">Premium packing and moving services in 150+ cities. Find your city below and get expert local support.</motion.p>
+            <motion.div variants={fadeUp}>
+              <Badge className="bg-secondary/20 text-secondary border-secondary/30 mb-4 text-xs sm:text-sm">Locations</Badge>
+            </motion.div>
+            <motion.h1 variants={fadeUp} className="text-3xl sm:text-5xl font-extrabold text-white mb-3">
+              We Move Across India
+            </motion.h1>
+            <motion.p variants={fadeUp} className="text-white/70 text-sm sm:text-base max-w-xl mx-auto">
+              Premium packing and moving services in 150+ cities. Find your city below.
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-24 bg-background">
+      {/* Cities Grid */}
+      <section className="py-12 sm:py-20 bg-background">
         <div className="container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {cities.map(({ slug, name, tagline, image }) => (
-              <motion.div key={slug} variants={fadeUp} whileHover={{ y: -6 }} className="group bg-card rounded-2xl overflow-hidden border shadow-sm hover:shadow-lg transition-all" data-testid={`card-city-${slug}`}>
-                <div className="overflow-hidden h-40">
-                  <img src={image} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <motion.div key={slug} variants={fadeUp} whileHover={{ y: -5 }} className="group bg-card rounded-xl overflow-hidden border shadow-sm hover:shadow-md transition-all" data-testid={`card-city-${slug}`}>
+                <div className="overflow-hidden h-36">
+                  <img src={image} alt={name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
                 </div>
-                <div className="p-5">
-                  <div className="flex items-center gap-2 mb-1">
-                    <MapPin className="h-4 w-4 text-secondary flex-shrink-0" />
-                    <h3 className="font-bold text-primary">{name}</h3>
+                <div className="p-4">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <MapPin className="h-3.5 w-3.5 text-secondary shrink-0" />
+                    <h3 className="font-bold text-primary text-sm">{name}</h3>
                   </div>
-                  <p className="text-muted-foreground text-sm mb-4">{tagline}</p>
-                  <Link href={`/locations/${slug}`} className="inline-flex items-center gap-1 text-secondary text-sm font-semibold hover:gap-2 transition-all">
-                    View Details <ArrowRight className="h-4 w-4" />
+                  <p className="text-muted-foreground text-xs mb-3 line-clamp-2">{tagline}</p>
+                  <Link href={`/locations/${slug}`} className="inline-flex items-center gap-1 text-secondary text-xs font-bold hover:gap-2 transition-all">
+                    View Details <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
               </motion.div>
@@ -69,39 +77,49 @@ export function CityPage() {
 
   return (
     <div className="w-full">
-      <section className="bg-primary py-28 relative overflow-hidden">
+      {/* Hero */}
+      <section className="bg-primary py-14 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center opacity-10" style={{ backgroundImage: `url(${city.image})` }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary to-[#1a2d5a]" />
-        <div className="container relative z-10 max-w-4xl">
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1224] to-[#1a2d5a]" />
+        <div className="container relative z-10">
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-2xl">
             <motion.div variants={fadeUp} className="mb-4">
-              <Badge className="bg-secondary/20 text-secondary border-secondary/30">Packers & Movers in {city.name}</Badge>
+              <Badge className="bg-secondary/20 text-secondary border-secondary/30 text-xs sm:text-sm">Packers & Movers in {city.name}</Badge>
             </motion.div>
-            <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl font-extrabold text-white mb-4">{city.tagline}</motion.h1>
-            <motion.p variants={fadeUp} className="text-white/70 text-lg mb-8">{city.desc}</motion.p>
-            <motion.div variants={fadeUp} className="flex gap-4">
-              <Button className="bg-secondary hover:bg-secondary/90 h-12 px-8 font-semibold" asChild>
+            <motion.h1 variants={fadeUp} className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3 leading-tight">{city.tagline}</motion.h1>
+            <motion.p variants={fadeUp} className="text-white/70 text-sm sm:text-base mb-6">{city.desc}</motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
+              <Button className="bg-secondary hover:bg-secondary/90 h-11 px-6 font-bold text-sm" asChild>
                 <Link href="/get-quote">Get Free Quote</Link>
               </Button>
-              <Button variant="outline" className="border-white/30 text-white hover:bg-white/10 h-12 px-8">Call 1800-123-4567</Button>
+              <a href="tel:18001234567" className="inline-flex items-center gap-2 h-11 px-6 rounded-lg border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
+                <Phone className="h-4 w-4" /> 1800-123-4567
+              </a>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-24 bg-background">
-        <div className="container grid md:grid-cols-2 gap-16 items-center">
-          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-            <img src={city.image} alt={city.name} className="rounded-3xl shadow-2xl w-full object-cover h-[400px]" />
+      {/* Details */}
+      <section className="py-12 sm:py-20 bg-background">
+        <div className="container grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+          <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+            <img src={city.image} alt={city.name} className="rounded-2xl shadow-xl w-full object-cover h-56 sm:h-72 md:h-[360px]" loading="lazy" />
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.p variants={fadeUp} className="text-secondary font-semibold text-sm uppercase tracking-widest mb-3">Serving {city.name}</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl font-extrabold text-primary mb-6">Premium Packers & Movers in {city.name}</motion.h2>
-            <motion.p variants={fadeUp} className="text-muted-foreground leading-relaxed mb-6">{city.desc} Our team of trained professionals, GPS-tracked fleet, and 24/7 customer support ensure your move is seamless from start to finish.</motion.p>
-            <motion.div variants={stagger} className="space-y-3">
-              {["Local & inter-city moves from/to " + city.name, "Office relocation specialists in " + city.name, "Vehicle transport in " + city.name + " & nearby", "Warehouse storage facilities in " + city.name, "24/7 support for " + city.name + " customers"].map(item => (
+            <motion.p variants={fadeUp} className="text-secondary font-bold text-xs uppercase tracking-widest mb-2">Serving {city.name}</motion.p>
+            <motion.h2 variants={fadeUp} className="text-2xl sm:text-3xl font-extrabold text-primary mb-4">Premium Packers & Movers in {city.name}</motion.h2>
+            <motion.p variants={fadeUp} className="text-muted-foreground leading-relaxed mb-5 text-sm">{city.desc} Our trained professionals, GPS-tracked fleet, and 24/7 support ensure your move is seamless.</motion.p>
+            <motion.div variants={stagger} className="space-y-2.5">
+              {[
+                `Local & inter-city moves from/to ${city.name}`,
+                `Office relocation specialists in ${city.name}`,
+                `Vehicle transport in ${city.name} & nearby`,
+                `Warehouse storage facilities in ${city.name}`,
+                `24/7 support for ${city.name} customers`,
+              ].map(item => (
                 <motion.div key={item} variants={fadeUp} className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-secondary flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full bg-secondary shrink-0" />
                   <span className="text-sm text-foreground">{item}</span>
                 </motion.div>
               ))}
@@ -110,16 +128,19 @@ export function CityPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-secondary">
+      {/* CTA Banner */}
+      <section className="py-12 sm:py-16 bg-secondary">
         <div className="container text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeUp} className="text-3xl font-extrabold text-white mb-4">Ready to Move in {city.name}?</motion.h2>
-            <motion.p variants={fadeUp} className="text-white/80 mb-8">Get a free, no-obligation quote from our {city.name} relocation experts today.</motion.p>
-            <motion.div variants={fadeUp} className="flex gap-4 justify-center">
-              <Button size="lg" className="bg-white text-secondary hover:bg-white/90 px-10 h-12 font-semibold" asChild>
+            <motion.h2 variants={fadeUp} className="text-2xl sm:text-3xl font-extrabold text-white mb-3">Ready to Move in {city.name}?</motion.h2>
+            <motion.p variants={fadeUp} className="text-white/80 mb-6 text-sm sm:text-base">Get a free, no-obligation quote from our {city.name} relocation experts today.</motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 justify-center">
+              <Button size="lg" className="bg-white text-secondary hover:bg-white/90 px-8 h-11 font-bold text-sm" asChild>
                 <Link href="/get-quote">Get Free Quote</Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 px-10 h-12">Call Now</Button>
+              <a href="tel:18001234567" className="inline-flex items-center gap-2 h-11 px-8 rounded-lg border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
+                <Phone className="h-4 w-4" /> Call Now
+              </a>
             </motion.div>
           </motion.div>
         </div>
