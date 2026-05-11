@@ -1,0 +1,673 @@
+Build a FULLY PREMIUM, MODERN, HIGH-END, SEO-OPTIMIZED Packers & Movers company website with a custom unique design inspired by modern startup websites and logistics brands.
+
+REFERENCE WEBSITE FOR STRUCTURE IDEA:
+https://omrelocationmoversandpackers.in/
+
+IMPORTANT:
+DO NOT COPY THE REFERENCE WEBSITE.
+Create a much more premium, modern, cleaner, smoother, and professional version with world-class UI/UX.
+
+========================================================
+TECH STACK REQUIREMENTS
+========================================================
+
+Frontend:
+- Next.js 14+ App Router
+- JavaScript ONLY
+- NO TypeScript
+
+Styling:
+- ONLY Manual CSS / CSS Modules
+- NO Tailwind CSS
+- NO Bootstrap
+- NO Material UI
+- NO Chakra UI
+- NO prebuilt templates
+
+Animations:
+- Framer Motion
+- Modern CSS animations
+- Premium micro interactions
+
+Backend:
+- Node.js + Express.js
+
+Database:
+- MongoDB + Mongoose
+
+Authentication:
+- JWT Authentication
+
+Other Tools:
+- React Hook Form
+- Nodemailer
+- Cloudinary
+- Axios
+
+========================================================
+VERY IMPORTANT DEVELOPMENT RULES
+========================================================
+
+DO NOT:
+- Use TypeScript
+- Use Tailwind CSS
+- Use Bootstrap
+- Use outdated UI design
+- Use generic templates
+- Use cluttered sections
+- Use old slider style
+- Use cheap animations
+- Use low-quality icons
+- Use inline CSS everywhere
+- Use poor mobile responsiveness
+- Hardcode everything
+- Make the UI look local or outdated
+
+The website MUST feel:
+- Premium
+- Luxury
+- Corporate
+- Trustworthy
+- High-converting
+- Startup-level modern
+- Smooth and interactive
+
+========================================================
+DESIGN SYSTEM REQUIREMENTS
+========================================================
+
+Create a complete custom premium UI system.
+
+Design Language:
+- Modern startup design
+- Clean enterprise layout
+- Spacious sections
+- Premium shadows
+- Soft gradients
+- Glassmorphism in some areas
+- Smooth transitions
+- Floating effects
+- Elegant typography
+- Luxury spacing system
+
+Color Palette:
+- White base
+- Deep blue primary
+- Orange or red accent
+- Light gray backgrounds
+- Dark footer
+
+Typography:
+- Large modern headings
+- Strong hierarchy
+- Professional sans-serif fonts
+- Spacious line heights
+
+Cards:
+- Rounded corners
+- Soft shadows
+- Premium hover effects
+- Gradient borders
+- Interactive hover animations
+
+========================================================
+ANIMATION REQUIREMENTS
+========================================================
+
+VERY IMPORTANT:
+Animations must feel extremely premium and smooth like modern SaaS websites.
+
+Use:
+- Scroll reveal animations
+- Fade-up animations
+- Stagger animations
+- Hover lift effects
+- Floating animations
+- Card glow effects
+- Smooth transitions
+- Blur reveal effects
+- Animated counters
+- Animated backgrounds
+- Modern loading animations
+- Smooth menu transitions
+
+Avoid:
+- Bounce effects
+- Flashy animations
+- Cheap sliders
+- Laggy effects
+- Old jQuery-style animations
+
+Animation quality should feel similar to:
+- Stripe
+- Linear
+- Vercel
+- Modern SaaS landing pages
+
+========================================================
+ICON REQUIREMENTS
+========================================================
+
+Use ONLY modern premium icons.
+
+Use:
+- Lucide React
+- React Icons
+- Custom SVG Icons
+
+Icons should be:
+- Minimal
+- Sharp
+- Clean
+- Consistent
+- Modern
+
+DO NOT use:
+- Old icons
+- Cartoon icons
+- Pixelated icons
+- Outdated graphics
+
+========================================================
+WEBSITE STRUCTURE
+========================================================
+
+PAGES:
+- Home
+- About
+- Services
+- City Pages
+- Blog
+- Contact
+- Admin Dashboard
+
+========================================================
+HEADER / NAVBAR
+========================================================
+
+Create a fully premium sticky navbar.
+
+Navbar Features:
+- Transparent initially
+- Blur glass effect on scroll
+- Sticky navbar
+- Smooth transition animation
+- Shadow on scroll
+
+Left:
+- Premium company logo
+
+Center:
+Navigation:
+- Home
+- About
+- Services
+- Locations
+- Blog
+- Contact
+
+Services should open a PREMIUM mega menu.
+
+Right:
+- Call Now button
+- WhatsApp button
+- Get Quote button
+
+Buttons must have:
+- Glow hover effect
+- Scale animation
+- Smooth transitions
+
+Mobile Navbar:
+- Premium animated hamburger
+- Full-screen mobile menu
+- Smooth slide animation
+- Backdrop blur effect
+
+========================================================
+HOME PAGE STRUCTURE
+========================================================
+
+--------------------------------------------------------
+1. HERO SECTION
+--------------------------------------------------------
+
+Create an EXTREMELY PREMIUM hero section.
+
+Background:
+- High-quality moving truck image/video
+- Dark gradient overlay
+- Animated light effects
+- Floating background elements
+
+Left Content:
+- Powerful headline
+- Supporting subheadline
+- Bullet benefits
+- CTA buttons
+
+Main Heading Example:
+"India’s Most Trusted Packers & Movers Company"
+
+Buttons:
+- Get Free Quote
+- Call Now
+- WhatsApp
+
+Buttons should have:
+- Hover glow
+- Smooth transitions
+- Magnetic hover effect
+- Scale animation
+
+Right Side:
+PREMIUM inquiry form card.
+
+Form Fields:
+- Full Name
+- Mobile Number
+- Email
+- Moving From
+- Moving To
+- Shifting Date
+- Service Type
+- Message
+
+Form Features:
+- Floating labels
+- Smooth focus effects
+- Validation
+- Loading state
+- Success toast
+- Database storage
+- Email notification
+
+========================================================
+2. TRUST SECTION
+========================================================
+
+Show animated statistics:
+- Happy Customers
+- Years Experience
+- Cities Served
+- Successful Relocations
+
+Use:
+- Counter animation
+- Gradient icons
+- Modern cards
+
+========================================================
+3. SERVICES SECTION
+========================================================
+
+Create premium service cards.
+
+Services:
+- Household Shifting
+- Office Relocation
+- Car Transportation
+- Bike Transportation
+- Packing & Unpacking
+- Loading & Unloading
+- Warehouse Services
+- International Relocation
+
+Each card includes:
+- Premium icon
+- Service image
+- Title
+- Description
+- Read More button
+
+Hover Effects:
+- Card lift
+- Glow border
+- Image zoom
+- Shadow transition
+
+========================================================
+4. WHY CHOOSE US
+========================================================
+
+Create luxury feature cards.
+
+Features:
+- Safe Packaging
+- Affordable Pricing
+- GPS Tracking
+- Insurance Protection
+- Expert Team
+- 24/7 Support
+
+Design:
+- Glassmorphism cards
+- Hover animations
+- Floating icon effects
+
+========================================================
+5. MOVING PROCESS SECTION
+========================================================
+
+Create animated process timeline.
+
+Steps:
+1. Request Quote
+2. Survey
+3. Packing
+4. Transportation
+5. Delivery
+
+Features:
+- Animated connecting lines
+- Scroll animations
+- Interactive process cards
+
+========================================================
+6. MOVING COST CALCULATOR
+========================================================
+
+Create dynamic moving price estimator.
+
+Fields:
+- Pickup City
+- Drop City
+- Distance
+- House Size
+- Vehicle Type
+
+Features:
+- Instant estimate calculation
+- Smooth transitions
+- Modern calculator UI
+
+========================================================
+7. TESTIMONIAL SECTION
+========================================================
+
+Create premium testimonial slider.
+
+Include:
+- Customer image
+- Name
+- Rating
+- Review
+
+Features:
+- Smooth autoplay
+- Glass cards
+- Hover interaction
+- Premium slider animation
+
+========================================================
+8. GOOGLE REVIEWS SECTION
+========================================================
+
+Display:
+- Google rating
+- Review cards
+- Trust badges
+
+========================================================
+9. FAQ SECTION
+========================================================
+
+Create modern accordion FAQ.
+
+Features:
+- Smooth expand animation
+- SEO schema support
+- Modern accordion design
+
+========================================================
+10. BLOG SECTION
+========================================================
+
+Display latest blogs.
+
+Each card:
+- Featured image
+- Category
+- Title
+- Description
+- Read More
+
+Hover Effects:
+- Image zoom
+- Shadow lift
+- Smooth transitions
+
+========================================================
+11. CALL TO ACTION SECTION
+========================================================
+
+Create high-converting CTA banner.
+
+Include:
+- Strong heading
+- Call button
+- WhatsApp button
+- Inquiry button
+
+Background:
+- Truck image overlay
+- Gradient lighting
+- Animated particles
+
+========================================================
+12. FOOTER
+========================================================
+
+Create premium dark footer.
+
+Columns:
+- Company info
+- Quick links
+- Services
+- Contact details
+- Social media
+
+Bottom Bar:
+- Copyright
+- Privacy Policy
+- Terms & Conditions
+
+========================================================
+SERVICES PAGES
+========================================================
+
+Create separate premium pages for:
+- Household Shifting
+- Office Relocation
+- Car Transport
+- Bike Transport
+- Warehouse Services
+- Packing Services
+- Local Shifting
+- Domestic Relocation
+- International Relocation
+
+Each page should include:
+- Hero section
+- Service details
+- Benefits
+- Process
+- FAQs
+- Inquiry form
+- CTA section
+- Related services
+
+========================================================
+CITY PAGES
+========================================================
+
+Use App Router dynamic routes.
+
+Examples:
+- /packers-and-movers-jaipur
+- /packers-and-movers-delhi
+- /packers-and-movers-mumbai
+
+Each page includes:
+- Local SEO content
+- Dynamic metadata
+- Service areas
+- FAQs
+- Testimonials
+- Inquiry form
+- CTA section
+
+========================================================
+ABOUT PAGE
+========================================================
+
+Include:
+- Company story
+- Mission & vision
+- Team members
+- Achievements
+- Certifications
+- Company timeline
+
+========================================================
+CONTACT PAGE
+========================================================
+
+Include:
+- Contact form
+- Google Maps
+- Office address
+- Phone numbers
+- WhatsApp
+- Email
+- Business hours
+
+========================================================
+BLOG CMS
+========================================================
+
+Create full blog management system.
+
+Features:
+- Rich text editor
+- Categories
+- Tags
+- SEO URL slugs
+- Search
+- Pagination
+- Featured image upload
+
+========================================================
+ADMIN DASHBOARD
+========================================================
+
+Create a PREMIUM modern admin dashboard.
+
+Features:
+- Secure login
+- Dashboard analytics
+- Leads management
+- Blog management
+- Testimonials management
+- FAQ management
+- SEO management
+- Image uploads
+- Contact settings
+
+Admin Design:
+- Modern sidebar
+- Responsive dashboard
+- Charts and analytics
+- Clean UI
+
+========================================================
+BACKEND REQUIREMENTS
+========================================================
+
+Build scalable backend architecture.
+
+Use:
+- MVC structure
+- Middleware system
+- JWT authentication
+- API validation
+- Rate limiting
+- Error handling
+- Secure APIs
+
+========================================================
+SEO REQUIREMENTS
+========================================================
+
+Implement:
+- Dynamic metadata
+- Open Graph tags
+- Twitter cards
+- Canonical URLs
+- Sitemap.xml
+- robots.txt
+- FAQ schema
+- Breadcrumb schema
+
+========================================================
+PERFORMANCE REQUIREMENTS
+========================================================
+
+Website must:
+- Load extremely fast
+- Be highly optimized
+- Have smooth animations without lag
+- Use lazy loading
+- Optimize all images
+- Achieve excellent mobile performance
+
+========================================================
+MOBILE EXPERIENCE
+========================================================
+
+The mobile version must feel APP-LIKE and PREMIUM.
+
+Mobile Features:
+- Sticky bottom CTA
+- Floating WhatsApp button
+- Smooth navigation
+- Optimized forms
+- Fast touch interactions
+
+========================================================
+FOLDER STRUCTURE
+========================================================
+
+Frontend:
+- app/
+- components/
+- sections/
+- styles/
+- hooks/
+- utils/
+- lib/
+- public/
+
+Backend:
+- controllers/
+- routes/
+- models/
+- middleware/
+- config/
+- utils/
+
+========================================================
+FINAL OUTPUT REQUIREMENTS
+========================================================
+
+Generate:
+- Full frontend
+- Full backend
+- Admin dashboard
+- Database models
+- APIs
+- SEO setup
+- Dummy data
+- Deployment instructions
+
+The final website MUST feel like a HIGH-END MODERN LOGISTICS STARTUP WEBSITE with PREMIUM UI/UX, world-class animations, modern interactions, and excellent conversion-focused design.

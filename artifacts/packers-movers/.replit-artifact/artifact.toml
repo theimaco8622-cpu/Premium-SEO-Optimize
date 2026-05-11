@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Packers & Movers"
+version = "1.0.0"
+id = "artifacts/packers-movers"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18223
+
+[services.development]
+run = "pnpm --filter @workspace/packers-movers run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/packers-movers", "run", "build" ]
+publicDir = "artifacts/packers-movers/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18223"
+BASE_PATH = "/"
