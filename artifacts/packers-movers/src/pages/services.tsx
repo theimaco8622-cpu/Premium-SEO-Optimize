@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link, useRoute } from "wouter";
-import { Home as HomeIcon, Building2, Car, Bike, Package, Truck, Warehouse, Globe, ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { FaHouse, FaBuilding, FaCar, FaMotorcycle, FaBoxesStacked, FaTruck, FaWarehouse, FaGlobe, FaArrowRight, FaCircleCheck, FaPhone } from "react-icons/fa6";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -9,7 +9,8 @@ const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 
 const allServices = [
   {
-    slug: "household", icon: HomeIcon, title: "Household Shifting", tagline: "Your Home, Our Responsibility",
+    slug: "household", icon: FaHouse, title: "Household Shifting", tagline: "Your Home, Our Responsibility",
+    color: "from-blue-500 to-blue-700", lightBg: "bg-blue-50", textColor: "text-blue-600",
     desc: "Complete home relocation with premium packing, careful loading, GPS tracking, and safe delivery.",
     image: "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=800&q=80",
     benefits: ["Dedicated move coordinator", "Premium packing materials", "GPS tracked vehicles", "Real-time updates", "Doorstep delivery", "Insurance included"],
@@ -20,7 +21,8 @@ const allServices = [
     ]
   },
   {
-    slug: "office", icon: Building2, title: "Office Relocation", tagline: "Zero Downtime. Maximum Efficiency.",
+    slug: "office", icon: FaBuilding, title: "Office Relocation", tagline: "Zero Downtime. Maximum Efficiency.",
+    color: "from-violet-500 to-violet-700", lightBg: "bg-violet-50", textColor: "text-violet-600",
     desc: "Structured office moves designed around your business hours to ensure continuity.",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
     benefits: ["After-hours & weekend moves", "IT equipment specialists", "Server room relocation", "Furniture disassembly", "Cable management", "Minimal business disruption"],
@@ -31,7 +33,8 @@ const allServices = [
     ]
   },
   {
-    slug: "car", icon: Car, title: "Car Transportation", tagline: "Drive-In. Delivered Safely.",
+    slug: "car", icon: FaCar, title: "Car Transportation", tagline: "Drive-In. Delivered Safely.",
+    color: "from-emerald-500 to-emerald-700", lightBg: "bg-emerald-50", textColor: "text-emerald-600",
     desc: "Door-to-door car transport on open or enclosed carriers with GPS tracking.",
     image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80",
     benefits: ["Open & enclosed carriers", "Pan-India delivery", "GPS tracking", "Comprehensive insurance", "Pre & post inspection", "Zero damage guarantee"],
@@ -42,18 +45,20 @@ const allServices = [
     ]
   },
   {
-    slug: "bike", icon: Bike, title: "Bike Transportation", tagline: "Two-Wheeled. Fully Protected.",
+    slug: "bike", icon: FaMotorcycle, title: "Bike Transportation", tagline: "Two-Wheeled. Fully Protected.",
+    color: "from-orange-500 to-orange-700", lightBg: "bg-orange-50", textColor: "text-orange-600",
     desc: "Safe and insured two-wheeler transport with proper cradle mounting.",
     image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
     benefits: ["Secure cradle mounting", "Pan-India coverage", "Insurance included", "Fuel tank emptied safely", "Battery check", "Delivered in original condition"],
     process: ["Book online or call", "Pre-inspection photos", "Cradle mount & strap", "Enclosed loading", "Tracked transit", "Inspection at delivery"],
     faqs: [
-      { q: "Do I need to drain the fuel tank?", a: "Yes, we require the fuel tank to be less than 1/4 full for safe transport. Our team can assist." },
+      { q: "Do I need to drain the fuel tank?", a: "Yes, we require the fuel tank to be less than 1/4 full for safe transport." },
       { q: "Can I transport a modified or vintage bike?", a: "Yes, we use custom mounting for modified and vintage bikes. Please inform us at booking." },
     ]
   },
   {
-    slug: "packing", icon: Package, title: "Packing & Unpacking", tagline: "Packed to Perfection.",
+    slug: "packing", icon: FaBoxesStacked, title: "Packing & Unpacking", tagline: "Packed to Perfection.",
+    color: "from-yellow-500 to-yellow-600", lightBg: "bg-yellow-50", textColor: "text-yellow-600",
     desc: "Professional packing with bubble wrap, corrugated boxes, stretch wrap, and custom crates.",
     image: "https://images.unsplash.com/photo-1603796846097-bee99e4a601f?w=800&q=80",
     benefits: ["Premium packing materials", "Room-by-room labelling", "Fragile item specialists", "Custom crating", "Artwork & antique packing", "Unpacking & arrangement"],
@@ -64,7 +69,8 @@ const allServices = [
     ]
   },
   {
-    slug: "loading", icon: Truck, title: "Loading & Unloading", tagline: "Heavy Lifting, Light on Your Mind.",
+    slug: "loading", icon: FaTruck, title: "Loading & Unloading", tagline: "Heavy Lifting, Light on Your Mind.",
+    color: "from-red-500 to-red-700", lightBg: "bg-red-50", textColor: "text-red-600",
     desc: "Expert loading teams with proper equipment to move any item safely.",
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
     benefits: ["Trained loading crews", "Hydraulic equipment", "Stair & elevator handling", "Heavy furniture specialists", "No damage guarantee", "Quick turnaround"],
@@ -74,7 +80,8 @@ const allServices = [
     ]
   },
   {
-    slug: "warehouse", icon: Warehouse, title: "Warehouse Services", tagline: "Store with Confidence.",
+    slug: "warehouse", icon: FaWarehouse, title: "Warehouse Services", tagline: "Store with Confidence.",
+    color: "from-cyan-500 to-cyan-700", lightBg: "bg-cyan-50", textColor: "text-cyan-600",
     desc: "Secure, climate-controlled short and long-term storage across India.",
     image: "https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80",
     benefits: ["Climate-controlled storage", "24/7 security surveillance", "Flexible durations", "Insurance coverage", "Easy access anytime", "Pan-India locations"],
@@ -85,7 +92,8 @@ const allServices = [
     ]
   },
   {
-    slug: "international", icon: Globe, title: "International Relocation", tagline: "Across Borders. Beyond Limits.",
+    slug: "international", icon: FaGlobe, title: "International Relocation", tagline: "Across Borders. Beyond Limits.",
+    color: "from-indigo-500 to-indigo-700", lightBg: "bg-indigo-50", textColor: "text-indigo-600",
     desc: "End-to-end international moving with customs clearance and global logistics.",
     image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
     benefits: ["Customs documentation", "40+ country coverage", "Sea & air freight", "FIDI FAIM certified", "Destination services", "Pet relocation"],
@@ -100,7 +108,6 @@ const allServices = [
 export function Services() {
   return (
     <div className="w-full">
-      {/* Hero */}
       <section className="bg-primary py-14 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0a1224] to-[#1a2d5a]" />
         <div className="container relative z-10 text-center">
@@ -108,9 +115,7 @@ export function Services() {
             <motion.div variants={fadeUp}>
               <Badge className="bg-secondary/20 text-secondary border-secondary/30 mb-4 text-xs sm:text-sm">Our Services</Badge>
             </motion.div>
-            <motion.h1 variants={fadeUp} className="text-3xl sm:text-5xl font-extrabold text-white mb-3">
-              Premium Moving Services
-            </motion.h1>
+            <motion.h1 variants={fadeUp} className="text-3xl sm:text-5xl font-extrabold text-white mb-3">Premium Moving Services</motion.h1>
             <motion.p variants={fadeUp} className="text-white/70 text-sm sm:text-base max-w-xl mx-auto">
               From household moves to international relocations — handled with precision, care, and transparency.
             </motion.p>
@@ -118,23 +123,23 @@ export function Services() {
         </div>
       </section>
 
-      {/* Services Grid */}
       <section className="py-12 sm:py-20 bg-background">
         <div className="container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {allServices.map(({ slug, icon: Icon, title, desc, image }) => (
-              <motion.div key={slug} variants={fadeUp} whileHover={{ y: -6 }} className="group bg-card rounded-xl overflow-hidden border shadow-sm hover:shadow-md transition-all" data-testid={`card-service-${slug}`}>
-                <div className="overflow-hidden h-36 sm:h-44">
+            {allServices.map(({ slug, icon: Icon, title, desc, color, image }) => (
+              <motion.div key={slug} variants={fadeUp} whileHover={{ y: -6 }} className="group bg-card rounded-xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300" data-testid={`card-service-${slug}`}>
+                <div className="overflow-hidden h-36 sm:h-44 relative">
                   <img src={image} alt={title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 </div>
                 <div className="p-4">
-                  <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center mb-2">
-                    <Icon className="h-4 w-4 text-secondary" />
+                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-3 shadow-lg -mt-8 relative z-10 border-2 border-white`}>
+                    <Icon className="text-white text-lg" />
                   </div>
                   <h3 className="font-bold text-primary text-sm mb-1">{title}</h3>
                   <p className="text-muted-foreground text-xs mb-3 leading-relaxed hidden sm:block">{desc}</p>
                   <Link href={`/services/${slug}`} className="inline-flex items-center gap-1 text-secondary text-xs font-bold hover:gap-2 transition-all">
-                    Learn More <ArrowRight className="h-3 w-3" />
+                    Learn More <FaArrowRight className="text-xs" />
                   </Link>
                 </div>
               </motion.div>
@@ -149,37 +154,35 @@ export function Services() {
 export function ServiceDetail() {
   const [, params] = useRoute("/services/:slug");
   const service = allServices.find(s => s.slug === params?.slug) ?? allServices[0];
-  const { icon: Icon, title, tagline, desc, image, benefits, process, faqs } = service;
+  const { icon: Icon, title, tagline, desc, image, benefits, process, faqs, color, lightBg, textColor } = service;
 
   return (
     <div className="w-full">
-      {/* Hero */}
       <section className="bg-primary py-14 sm:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center opacity-10" style={{ backgroundImage: `url(${image})` }} />
         <div className="absolute inset-0 bg-gradient-to-br from-[#0a1224] to-[#1a2d5a]" />
         <div className="container relative z-10">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-2xl">
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-secondary/20 flex items-center justify-center">
-                <Icon className="h-5 w-5 text-secondary" />
+              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${color} flex items-center justify-center shadow-xl`}>
+                <Icon className="text-white text-xl" />
               </div>
               <Badge className="bg-secondary/20 text-secondary border-secondary/30 text-xs sm:text-sm">{title}</Badge>
             </motion.div>
             <motion.h1 variants={fadeUp} className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3 leading-tight">{tagline}</motion.h1>
             <motion.p variants={fadeUp} className="text-white/70 text-sm sm:text-base mb-6">{desc}</motion.p>
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
-              <Button className="bg-secondary hover:bg-secondary/90 h-11 px-6 font-bold text-sm" asChild>
+              <Button className="bg-secondary hover:bg-secondary/90 h-11 px-6 font-bold text-sm rounded-xl" asChild>
                 <Link href="/get-quote">Get Free Quote</Link>
               </Button>
-              <a href="tel:18001234567" className="inline-flex items-center gap-2 h-11 px-6 rounded-lg border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
-                <Phone className="h-4 w-4" /> Call Now
+              <a href="tel:18001234567" className="inline-flex items-center gap-2 h-11 px-6 rounded-xl border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
+                <FaPhone className="text-secondary text-xs" /> Call Now
               </a>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Benefits */}
       <section className="py-12 sm:py-20 bg-background">
         <div className="container grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
@@ -191,8 +194,10 @@ export function ServiceDetail() {
             <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {benefits.map(b => (
                 <motion.div key={b} variants={fadeUp} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" />
-                  <span className="text-sm text-foreground">{b}</span>
+                  <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${color} flex items-center justify-center shrink-0 shadow`}>
+                    <FaCircleCheck className="text-white text-xs" />
+                  </div>
+                  <span className="text-sm text-foreground font-medium">{b}</span>
                 </motion.div>
               ))}
             </motion.div>
@@ -200,7 +205,6 @@ export function ServiceDetail() {
         </div>
       </section>
 
-      {/* Process */}
       <section className="py-12 sm:py-20 bg-primary">
         <div className="container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-10">
@@ -209,25 +213,33 @@ export function ServiceDetail() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
             {process.map((step, i) => (
               <motion.div key={step} variants={fadeUp} className="text-center">
-                <div className="w-11 h-11 rounded-full bg-secondary text-white font-bold text-base flex items-center justify-center mx-auto mb-3">{i + 1}</div>
-                <p className="text-white text-xs font-medium leading-snug">{step}</p>
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${color} flex items-center justify-center mx-auto mb-3 shadow-lg relative`}>
+                  <span className="text-white font-bold">{i + 1}</span>
+                </div>
+                <p className="text-white text-xs font-semibold leading-snug">{step}</p>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-12 sm:py-20 bg-muted/40">
+      <section className="py-12 sm:py-20 bg-slate-50">
         <div className="container max-w-2xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-8">
             <motion.h2 variants={fadeUp} className="text-2xl sm:text-3xl font-extrabold text-primary">Common Questions</motion.h2>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="space-y-4">
             {faqs.map(({ q, a }) => (
-              <motion.div key={q} variants={fadeUp} className="bg-card rounded-xl border p-5 shadow-sm">
-                <h3 className="font-bold text-primary mb-2 text-sm">{q}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{a}</p>
+              <motion.div key={q} variants={fadeUp} className="bg-white rounded-xl border p-5 shadow-sm">
+                <div className="flex gap-3">
+                  <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${color} flex items-center justify-center shrink-0 mt-0.5`}>
+                    <span className="text-white text-xs font-bold">Q</span>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-primary mb-2 text-sm">{q}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{a}</p>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </motion.div>
