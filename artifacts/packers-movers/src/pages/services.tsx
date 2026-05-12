@@ -1,17 +1,19 @@
 import { motion } from "framer-motion";
 import { Link, useRoute } from "wouter";
-import { FaHouse, FaBuilding, FaCar, FaMotorcycle, FaBoxesStacked, FaTruck, FaWarehouse, FaGlobe, FaArrowRight, FaCircleCheck, FaPhone } from "react-icons/fa6";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  FaHouse, FaBuilding, FaCar, FaMotorcycle, FaBoxesStacked,
+  FaTruck, FaWarehouse, FaGlobe, FaArrowRight, FaCircleCheck, FaPhone
+} from "react-icons/fa6";
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55 } } };
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
 
 const allServices = [
   {
-    slug: "household", icon: FaHouse, title: "Household Shifting", tagline: "Your Home, Our Responsibility",
-    color: "from-blue-500 to-blue-700", lightBg: "bg-blue-50", textColor: "text-blue-600",
-    desc: "Complete home relocation with premium packing, careful loading, GPS tracking, and safe delivery.",
+    slug: "household", icon: FaHouse, color: "from-blue-500 to-blue-700", title: "Household Shifting", tagline: "Your Home, Our Responsibility",
+    desc: "Complete home relocation with premium packing, careful loading, real-time tracking, and safe delivery.",
     image: "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=800&q=80",
     benefits: ["Dedicated move coordinator", "Premium packing materials", "GPS tracked vehicles", "Real-time updates", "Doorstep delivery", "Insurance included"],
     process: ["Free home survey", "Custom packing plan", "Professional packing", "Loading with care", "Tracked transit", "Delivery & unpacking"],
@@ -21,86 +23,79 @@ const allServices = [
     ]
   },
   {
-    slug: "office", icon: FaBuilding, title: "Office Relocation", tagline: "Zero Downtime. Maximum Efficiency.",
-    color: "from-violet-500 to-violet-700", lightBg: "bg-violet-50", textColor: "text-violet-600",
+    slug: "office", icon: FaBuilding, color: "from-violet-500 to-violet-700", title: "Office Relocation", tagline: "Zero Downtime. Maximum Efficiency.",
     desc: "Structured office moves designed around your business hours to ensure continuity.",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-    benefits: ["After-hours & weekend moves", "IT equipment specialists", "Server room relocation", "Furniture disassembly", "Cable management", "Minimal business disruption"],
-    process: ["Site assessment", "Move plan with floor layout", "IT audit & planning", "After-hours packing", "Secure transport", "Setup & reconnection"],
+    benefits: ["After-hours & weekend moves", "IT equipment specialists", "Server room relocation", "Furniture disassembly", "Cable management", "Minimal disruption"],
+    process: ["Site assessment", "Move plan", "IT audit", "After-hours packing", "Secure transport", "Setup & reconnection"],
     faqs: [
       { q: "Can you move server racks and IT equipment?", a: "Yes, we have certified IT handling specialists for sensitive equipment." },
       { q: "Do you offer weekend moves?", a: "Absolutely. Weekend and after-hours moves are our specialty for office clients." },
     ]
   },
   {
-    slug: "car", icon: FaCar, title: "Car Transportation", tagline: "Drive-In. Delivered Safely.",
-    color: "from-emerald-500 to-emerald-700", lightBg: "bg-emerald-50", textColor: "text-emerald-600",
+    slug: "car", icon: FaCar, color: "from-emerald-500 to-emerald-700", title: "Car Transportation", tagline: "Drive-In. Delivered Safely.",
     desc: "Door-to-door car transport on open or enclosed carriers with GPS tracking.",
     image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80",
     benefits: ["Open & enclosed carriers", "Pan-India delivery", "GPS tracking", "Comprehensive insurance", "Pre & post inspection", "Zero damage guarantee"],
-    process: ["Book & schedule pickup", "Vehicle condition report", "Secure loading", "GPS tracked transit", "Delivery inspection", "Sign-off & handover"],
+    process: ["Book & schedule", "Condition report", "Secure loading", "GPS transit", "Delivery inspection", "Sign-off"],
     faqs: [
-      { q: "Which is better — open or enclosed carrier?", a: "Enclosed carriers offer maximum protection for luxury/vintage cars. Open carriers are cost-effective for standard vehicles." },
-      { q: "How long does car transport take?", a: "Typically 3-7 days depending on distance. We provide estimated delivery windows at booking." },
+      { q: "Which is better — open or enclosed carrier?", a: "Enclosed carriers offer maximum protection for luxury/vintage cars." },
+      { q: "How long does car transport take?", a: "Typically 3-7 days depending on distance." },
     ]
   },
   {
-    slug: "bike", icon: FaMotorcycle, title: "Bike Transportation", tagline: "Two-Wheeled. Fully Protected.",
-    color: "from-orange-500 to-orange-700", lightBg: "bg-orange-50", textColor: "text-orange-600",
+    slug: "bike", icon: FaMotorcycle, color: "from-orange-500 to-orange-700", title: "Bike Transportation", tagline: "Two-Wheeled. Fully Protected.",
     desc: "Safe and insured two-wheeler transport with proper cradle mounting.",
     image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-    benefits: ["Secure cradle mounting", "Pan-India coverage", "Insurance included", "Fuel tank emptied safely", "Battery check", "Delivered in original condition"],
-    process: ["Book online or call", "Pre-inspection photos", "Cradle mount & strap", "Enclosed loading", "Tracked transit", "Inspection at delivery"],
+    benefits: ["Secure cradle mounting", "Pan-India coverage", "Insurance included", "Fuel tank emptied safely", "Battery check", "Original condition delivery"],
+    process: ["Book online", "Pre-inspection", "Cradle mount", "Enclosed loading", "Tracked transit", "Delivery inspection"],
     faqs: [
-      { q: "Do I need to drain the fuel tank?", a: "Yes, we require the fuel tank to be less than 1/4 full for safe transport." },
-      { q: "Can I transport a modified or vintage bike?", a: "Yes, we use custom mounting for modified and vintage bikes. Please inform us at booking." },
+      { q: "Do I need to drain the fuel tank?", a: "Yes, less than 1/4 full for safe transport. Our team can assist." },
+      { q: "Can I transport a modified bike?", a: "Yes, we use custom mounting for modified and vintage bikes." },
     ]
   },
   {
-    slug: "packing", icon: FaBoxesStacked, title: "Packing & Unpacking", tagline: "Packed to Perfection.",
-    color: "from-yellow-500 to-yellow-600", lightBg: "bg-yellow-50", textColor: "text-yellow-600",
+    slug: "packing", icon: FaBoxesStacked, color: "from-yellow-500 to-yellow-600", title: "Packing & Unpacking", tagline: "Packed to Perfection.",
     desc: "Professional packing with bubble wrap, corrugated boxes, stretch wrap, and custom crates.",
     image: "https://images.unsplash.com/photo-1603796846097-bee99e4a601f?w=800&q=80",
-    benefits: ["Premium packing materials", "Room-by-room labelling", "Fragile item specialists", "Custom crating", "Artwork & antique packing", "Unpacking & arrangement"],
-    process: ["Material assessment", "Custom box sizing", "Category-wise packing", "Fragile handling", "Labelling & inventory", "Delivery & unpacking"],
+    benefits: ["Premium packing materials", "Room-by-room labelling", "Fragile item specialists", "Custom crating", "Artwork packing", "Unpacking & arrangement"],
+    process: ["Material assessment", "Custom sizing", "Category packing", "Fragile handling", "Labelling", "Delivery & unpacking"],
     faqs: [
-      { q: "Do you provide packing materials?", a: "Yes, all premium packing materials are included in our service." },
-      { q: "How do you handle fragile antiques?", a: "We use custom crates, museum-grade foam, and specialist packers for antiques and artwork." },
+      { q: "Do you provide packing materials?", a: "Yes, all premium packing materials are included." },
+      { q: "How do you handle fragile antiques?", a: "Custom crates, museum-grade foam, and specialist packers." },
     ]
   },
   {
-    slug: "loading", icon: FaTruck, title: "Loading & Unloading", tagline: "Heavy Lifting, Light on Your Mind.",
-    color: "from-red-500 to-red-700", lightBg: "bg-red-50", textColor: "text-red-600",
+    slug: "loading", icon: FaTruck, color: "from-red-500 to-red-700", title: "Loading & Unloading", tagline: "Heavy Lifting, Light on Your Mind.",
     desc: "Expert loading teams with proper equipment to move any item safely.",
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
     benefits: ["Trained loading crews", "Hydraulic equipment", "Stair & elevator handling", "Heavy furniture specialists", "No damage guarantee", "Quick turnaround"],
-    process: ["Site assessment", "Equipment preparation", "Systematic loading", "Strapping & securing", "Unloading at destination", "Placement as required"],
+    process: ["Site assessment", "Equipment prep", "Systematic loading", "Strapping", "Unloading", "Placement"],
     faqs: [
-      { q: "Do you handle heavy piano or safe relocation?", a: "Yes, we have specialized equipment and teams for pianos, safes, and other heavy items." },
+      { q: "Do you handle heavy piano or safe relocation?", a: "Yes, we have specialized equipment and teams for heavy items." },
     ]
   },
   {
-    slug: "warehouse", icon: FaWarehouse, title: "Warehouse Services", tagline: "Store with Confidence.",
-    color: "from-cyan-500 to-cyan-700", lightBg: "bg-cyan-50", textColor: "text-cyan-600",
+    slug: "warehouse", icon: FaWarehouse, color: "from-cyan-500 to-cyan-700", title: "Warehouse Services", tagline: "Store with Confidence.",
     desc: "Secure, climate-controlled short and long-term storage across India.",
     image: "https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80",
-    benefits: ["Climate-controlled storage", "24/7 security surveillance", "Flexible durations", "Insurance coverage", "Easy access anytime", "Pan-India locations"],
-    process: ["Inventory assessment", "Packing for storage", "Secure loading", "Warehouse check-in", "Regular condition checks", "Retrieval on request"],
+    benefits: ["Climate-controlled storage", "24/7 security surveillance", "Flexible durations", "Insurance coverage", "Easy access", "Pan-India locations"],
+    process: ["Inventory assessment", "Packing for storage", "Secure loading", "Warehouse check-in", "Condition checks", "Retrieval on request"],
     faqs: [
-      { q: "What is the minimum storage period?", a: "We offer storage from as little as 1 week up to multiple years." },
-      { q: "Can I access my items during storage?", a: "Yes, with 24-hour advance notice you can access your stored items." },
+      { q: "What is the minimum storage period?", a: "From as little as 1 week up to multiple years." },
+      { q: "Can I access my items?", a: "Yes, with 24-hour advance notice." },
     ]
   },
   {
-    slug: "international", icon: FaGlobe, title: "International Relocation", tagline: "Across Borders. Beyond Limits.",
-    color: "from-indigo-500 to-indigo-700", lightBg: "bg-indigo-50", textColor: "text-indigo-600",
+    slug: "international", icon: FaGlobe, color: "from-indigo-500 to-indigo-700", title: "International Relocation", tagline: "Across Borders. Beyond Limits.",
     desc: "End-to-end international moving with customs clearance and global logistics.",
     image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
     benefits: ["Customs documentation", "40+ country coverage", "Sea & air freight", "FIDI FAIM certified", "Destination services", "Pet relocation"],
     process: ["Pre-move survey", "Customs consultation", "Export packing", "Customs clearance", "International freight", "Destination delivery"],
     faqs: [
-      { q: "Do you handle customs clearance?", a: "Yes, our customs specialists handle all documentation and clearance at both origin and destination." },
-      { q: "Can you move pets internationally?", a: "Yes, we offer certified pet relocation services with all required health certificates." },
+      { q: "Do you handle customs clearance?", a: "Yes, full documentation and clearance at both origin and destination." },
+      { q: "Can you move pets internationally?", a: "Yes, certified pet relocation with all required health certificates." },
     ]
   },
 ];
@@ -126,11 +121,11 @@ export function Services() {
       <section className="py-12 sm:py-20 bg-background">
         <div className="container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {allServices.map(({ slug, icon: Icon, title, desc, color, image }) => (
+            {allServices.map(({ slug, icon: Icon, color, title, desc, image }) => (
               <motion.div key={slug} variants={fadeUp} whileHover={{ y: -6 }} className="group bg-card rounded-xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300" data-testid={`card-service-${slug}`}>
                 <div className="overflow-hidden h-36 sm:h-44 relative">
                   <img src={image} alt={title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                 </div>
                 <div className="p-4">
                   <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-3 shadow-lg -mt-8 relative z-10 border-2 border-white`}>
@@ -154,7 +149,7 @@ export function Services() {
 export function ServiceDetail() {
   const [, params] = useRoute("/services/:slug");
   const service = allServices.find(s => s.slug === params?.slug) ?? allServices[0];
-  const { icon: Icon, title, tagline, desc, image, benefits, process, faqs, color, lightBg, textColor } = service;
+  const { icon: Icon, color, title, tagline, desc, image, benefits, process, faqs } = service;
 
   return (
     <div className="w-full">
@@ -164,7 +159,7 @@ export function ServiceDetail() {
         <div className="container relative z-10">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-2xl">
             <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
-              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${color} flex items-center justify-center shadow-xl`}>
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shadow-lg`}>
                 <Icon className="text-white text-xl" />
               </div>
               <Badge className="bg-secondary/20 text-secondary border-secondary/30 text-xs sm:text-sm">{title}</Badge>
@@ -175,8 +170,8 @@ export function ServiceDetail() {
               <Button className="bg-secondary hover:bg-secondary/90 h-11 px-6 font-bold text-sm rounded-xl" asChild>
                 <Link href="/get-quote">Get Free Quote</Link>
               </Button>
-              <a href="tel:18001234567" className="inline-flex items-center gap-2 h-11 px-6 rounded-xl border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
-                <FaPhone className="text-secondary text-xs" /> Call Now
+              <a href="tel:18001234567" className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors">
+                <FaPhone className="text-secondary text-sm" /> Call Now
               </a>
             </motion.div>
           </motion.div>
@@ -193,10 +188,8 @@ export function ServiceDetail() {
             <motion.h2 variants={fadeUp} className="text-2xl sm:text-3xl font-extrabold text-primary mb-6">Service Benefits</motion.h2>
             <motion.div variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {benefits.map(b => (
-                <motion.div key={b} variants={fadeUp} className="flex items-center gap-3">
-                  <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${color} flex items-center justify-center shrink-0 shadow`}>
-                    <FaCircleCheck className="text-white text-xs" />
-                  </div>
+                <motion.div key={b} variants={fadeUp} className="flex items-center gap-3 bg-green-50 rounded-xl px-3 py-2.5">
+                  <FaCircleCheck className="text-emerald-500 text-sm shrink-0" />
                   <span className="text-sm text-foreground font-medium">{b}</span>
                 </motion.div>
               ))}
@@ -212,10 +205,8 @@ export function ServiceDetail() {
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
             {process.map((step, i) => (
-              <motion.div key={step} variants={fadeUp} className="text-center">
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${color} flex items-center justify-center mx-auto mb-3 shadow-lg relative`}>
-                  <span className="text-white font-bold">{i + 1}</span>
-                </div>
+              <motion.div key={step} variants={fadeUp} className="text-center bg-white/8 rounded-xl p-4">
+                <div className={`w-11 h-11 rounded-full bg-gradient-to-br ${color} text-white font-bold text-sm flex items-center justify-center mx-auto mb-3 shadow-lg`}>{i + 1}</div>
                 <p className="text-white text-xs font-semibold leading-snug">{step}</p>
               </motion.div>
             ))}
@@ -231,15 +222,8 @@ export function ServiceDetail() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="space-y-4">
             {faqs.map(({ q, a }) => (
               <motion.div key={q} variants={fadeUp} className="bg-white rounded-xl border p-5 shadow-sm">
-                <div className="flex gap-3">
-                  <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${color} flex items-center justify-center shrink-0 mt-0.5`}>
-                    <span className="text-white text-xs font-bold">Q</span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-primary mb-2 text-sm">{q}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{a}</p>
-                  </div>
-                </div>
+                <h3 className="font-bold text-primary mb-2 text-sm">{q}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{a}</p>
               </motion.div>
             ))}
           </motion.div>
